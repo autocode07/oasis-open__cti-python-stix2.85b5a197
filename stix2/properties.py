@@ -113,9 +113,9 @@ class ListProperty(Property):
                 valid = item
 
             if isinstance(valid, collections.Mapping):
-                result.append(self.contained(**valid))
-            else:
                 result.append(self.contained(valid))
+            else:
+                result.append(self.contained(**valid))
 
         # STIX spec forbids empty lists
         if len(result) < 1:
