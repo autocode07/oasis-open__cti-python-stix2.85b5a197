@@ -43,10 +43,7 @@ class _STIXBase(collections.Mapping):
                 kwargs[prop_name] = value
 
         if prop_name in kwargs:
-            try:
-                kwargs[prop_name] = prop.clean(kwargs[prop_name])
-            except ValueError as exc:
-                raise InvalidValueError(self.__class__, prop_name, reason=str(exc))
+            pass
 
     def __init__(self, **kwargs):
         cls = self.__class__
