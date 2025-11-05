@@ -37,15 +37,4 @@ def parse(data):
 
     obj = get_dict(data)
 
-    if 'type' not in obj:
-        # TODO parse external references, kill chain phases, and granular markings
-        pass
-    else:
-        try:
-            obj_class = OBJ_MAP[obj['type']]
-            return obj_class(**obj)
-        except KeyError:
-            # TODO handle custom objects
-            raise ValueError("Can't parse unknown object type!")
-
     return obj
